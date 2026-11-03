@@ -8,8 +8,8 @@
 #   1. ./scripts/smoke-test.sh — does the IMAGE have the right binaries, deps,
 #      and baked content? Engine-agnostic; the same gate CI runs.
 #   2. a real `konrad run` through bin/konrad — does the RUNTIME come up the way
-#      a user's invocation does (uid mapping, workspace mount, config compose)
-#      and answer a prompt? This is the part the image smoke test deliberately
+#      a user's invocation does (uid mapping, workspace mount, config compose),
+#      pass opencode's exit code through, and answer a prompt? This is the part the image smoke test deliberately
 #      doesn't cover. It goes through the real CLI on purpose — that's where
 #      the uid mapping, mounts and firewall assembly live.
 #
@@ -106,6 +106,18 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# A script that drives konrad reads success from the exit code, so konrad must
+# pass opencode's own through, firewall on (konrad stays up for the teardown,
+# see bin/konrad podman_run) as off. No model needed.
+oc=(env "KONRAD_IMAGE=$IMAGE" "$KONRAD" --profile "$PROFILE" opencode)
+set +e
+"${oc[@]}" --version </dev/null >/dev/null 2>&1; rc_ok=$?
+"${oc[@]}" auth no-such-subcommand </dev/null >/dev/null 2>&1; rc_bad=$?
+set -e
+[ "$rc_ok" -eq 0 ] || fail "konrad opencode --version exited $rc_ok, opencode's own exit is 0"
+[ "$rc_bad" -ne 0 ] || fail "konrad opencode auth no-such-subcommand exited 0, opencode's own exit is non-zero"
+pass "konrad passes opencode's exit code through (0 on success, $rc_bad on a failed command)"
+
 # Pass --model only when explicitly overridden; otherwise let opencode resolve
 # it from the mounted config layer, exactly like a normal konrad run.
 run_args=(--profile "$PROFILE" run)
@@ -129,6 +141,7 @@ set -e
 printf '%s\n' "$out" | sed 's/^/    │ /'
 
 if printf '%s' "$out" | grep "$EXPECT" >/dev/null; then
+  [ "$rc" -eq 0 ] || fail "the agent answered, but konrad run exited $rc instead of 0"
   pass "agent answered through the full konrad runtime (token '$EXPECT' present, rc=$rc)"
   info "self-test complete — runtime + model both verified end to end"
 elif printf '%s' "$out" | grep -iE 'starting opencode|→.*opencode' >/dev/null; then
