@@ -255,7 +255,12 @@ repo_dir="$WORK/${repo_path##*/}"
 
 # Git config lives in the ephemeral home (rewritten each run); the token lives
 # in the repo's own volume, so it never follows the user to another repo.
-git config --global credential.helper "store --file=$CREDS"
+# The helper answers only `get` (like glab's): git's `store` helper would erase
+# the token whenever any project on the forge host answers 401 to it, such as
+# another repo the project token can't read, and leave the session unable to
+# push. So only ask_token and a failed clone below change the file.
+# tests/code-credentials.bats runs this line as it stands.
+git config --global credential.helper "!f() { [ \"\$1\" != get ] || git credential-store --file=$CREDS get; }; f"
 git config --global push.autoSetupRemote true
 git config --global init.defaultBranch main
 # No interactive credential prompt: GitLab answers a missing repo and a private
