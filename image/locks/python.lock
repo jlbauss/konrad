@@ -19,9 +19,9 @@ docling-parse==7.29.1
 docling-slim==2.158.0
 et-xmlfile==2.0.0
 faker==40.69.0
-filelock==4.5.1
+filelock==4.5.2
 filetype==1.2.0
-flatbuffers==25.12.19
+flatbuffers==26.12.11
 fsspec==2026.9.0
 h11==0.16.0
 hf-xet==1.8.2
@@ -95,7 +95,7 @@ setuptools==84.2.1
 shapely==2.2.0
 shellingham==1.5.4
 six==1.17.0
-soupsieve==4.1.4
+soupsieve==4.1.5
 sympy==1.14.0
 tabulate==0.10.0
 tokenizers==0.23.3
