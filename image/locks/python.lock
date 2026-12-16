@@ -102,7 +102,7 @@ tokenizers==0.23.3
 tomlkit==0.15.3
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
-tqdm==4.70.1
+tqdm==4.70.2
 transformers==5.27.1
 tree-sitter==0.26.1
 tree-sitter-c==0.24.2
@@ -114,6 +114,6 @@ typer==0.27.3
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6
-urllib3==2.8.0
+urllib3==2.8.1
 websockets==17.4
 xlsxwriter==3.3.6
