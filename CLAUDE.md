@@ -29,7 +29,8 @@ Very important: ALWAYS read the README, ROADMAP, CONTRIBUTING and ARCHITECTURE d
 ./scripts/check.sh                                          # static gates + the bats suites in tests/ — keep green
 konrad-dev rebuild && ./scripts/smoke-test.sh konrad:local  # build + smoke
 ./scripts/test-autoupdate.sh                                # update rehearsal: previous release → this checkout (CLI or update-path changes)
-./scripts/selftest.sh                                       # smoke + a real `konrad run` through bin/konrad
+./scripts/sandbox-test.sh                                   # permission rules in a real run, scripted model (no key)
+./scripts/selftest.sh                                       # smoke + sandbox + a real `konrad run` through bin/konrad
 konrad-dev shell                                            # poke around the image
 ```
 
