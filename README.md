@@ -84,7 +84,7 @@ konrad connect
 
 Prefer a **local model**? [LM Studio](https://lmstudio.ai/) (`:1234`), [Ollama](https://ollama.com/) (`:11434`), and [llama.cpp](https://github.com/ggerganov/llama.cpp) (`:8080`) are pre-wired at their default ports — start the server, and konrad discovers the loaded models into the picker automatically. Recipe in [Set up a model provider](#set-up-a-model-provider).
 
-**Recommended model class.** konrad's skills and prompts are tuned for a **30B-class open-weight model with strong agentic ability** — we test against [`qwen/qwen3.6-27b`](https://huggingface.co/Qwen). Models should have **native vision**, a context window **≥ 256k**, and agentic strength at least on par with Qwen3.6 27B ([Artificial Analysis Agentic Index](https://artificialanalysis.ai/models/capabilities/agentic)); stronger models only help.
+**Recommended model class.** konrad's skills and prompts are tuned for a **30B-class open-weight model with strong agentic ability**. As of December 2026, that is the class of [Qwen4 35B A3B](https://huggingface.co/Qwen): it or any model on its level, whoever makes it. The class moves fast, so the criteria are what counts: **native vision**, a context window **≥ 256k**, and a score at least on par with Qwen3.8 27B on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/); stronger models only help.
 
 ### Run it
 
@@ -450,7 +450,7 @@ How konrad is built and why — the design and its rationale live in [ARCHITECTU
 
 konrad is released under the [GNU Affero General Public License v3.0 or later](LICENSE). The combined work is AGPL-3.0-or-later; bundled third-party components keep their own (AGPL-compatible) licenses, declared per file following the [REUSE](https://reuse.software) specification — see [`REUSE.toml`](REUSE.toml) and [`LICENSES/`](LICENSES/) (`reuse lint`-verified).
 
-**Acknowledgements.** konrad is built on [opencode](https://github.com/anomalyco/opencode) (MIT) and tuned for [Qwen3.6](https://huggingface.co/Qwen) (used via your provider, not bundled here). The agent prompt adapts patterns from [OpenAgentsControl](https://github.com/darrenhinde/OpenAgentsControl) and [opencode-froggy](https://github.com/smartfrog/opencode-froggy); the `pdf` skill's EXTRACT route builds on [docling](https://github.com/docling-project/docling); the bundled skills adapt work by [Anthropic](https://github.com/anthropics/skills) and [Matt Pocock](https://github.com/mattpocock) (see each skill's header for its license), and `xlsx` is [Nous Research](https://github.com/NousResearch/hermes-agent)'s, unchanged, with its MIT license beside it in the image.
+**Acknowledgements.** konrad is built on [opencode](https://github.com/anomalyco/opencode) (MIT) and tuned for 30B-class open-weight models (used via your provider, not bundled here). The agent prompt adapts patterns from [OpenAgentsControl](https://github.com/darrenhinde/OpenAgentsControl) and [opencode-froggy](https://github.com/smartfrog/opencode-froggy); the `pdf` skill's EXTRACT route builds on [docling](https://github.com/docling-project/docling); the bundled skills adapt work by [Anthropic](https://github.com/anthropics/skills) and [Matt Pocock](https://github.com/mattpocock) (see each skill's header for its license), and `xlsx` is [Nous Research](https://github.com/NousResearch/hermes-agent)'s, unchanged, with its MIT license beside it in the image.
 
 ---
 

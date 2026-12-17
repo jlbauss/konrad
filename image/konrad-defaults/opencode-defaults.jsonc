@@ -100,8 +100,8 @@
   // prompts for a model interactively. Setting "model" here would
   // override that persistence on every launch — see commit history.
   //
-  // konrad is optimized for Qwen3.6-class local models (e.g.
-  // qwen3.6-35b-a3b on LM Studio) — see README → Configuration.
+  // konrad is optimized for ~30B-class open-weight local models; the
+  // current recommendation is in README → Connect a model.
 
   // Baseline tool permissions, shared by every agent (objects deep-merge, so a
   // per-agent `permission` block in agents/*.md overrides only the keys it
