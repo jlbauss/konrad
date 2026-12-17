@@ -30,9 +30,11 @@ BATS='bats@1.13.0'
 
 ALL_GATES=(bash-n shellcheck reuse markdownlint actionlint hadolint tests)
 
-# Every tracked shell script. bin/konrad has no .sh suffix, so it's named.
+# Every shell script git tracks or would track: a new one is checked before its
+# first commit too, as reuse and markdownlint already do. bin/konrad has no .sh
+# suffix, so it's named.
 shell_files() {
-  git ls-files '*.sh'
+  git ls-files --cached --others --exclude-standard '*.sh'
   echo bin/konrad
 }
 
@@ -73,7 +75,7 @@ gate_tests() {
 
 gate_hadolint() {
   local files
-  mapfile -t files < <(git ls-files '*Dockerfile')
+  mapfile -t files < <(git ls-files --cached --others --exclude-standard '*Dockerfile')
   uv tool run --quiet --from "$HADOLINT" hadolint "${files[@]}"
 }
 
