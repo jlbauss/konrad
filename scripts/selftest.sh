@@ -4,16 +4,18 @@
 #
 # konrad self-test — the realistic, end-to-end dev-loop check.
 #
-# Two layers, in order:
+# Three layers, in order:
 #   1. ./scripts/smoke-test.sh — does the IMAGE have the right binaries, deps,
 #      and baked content? Engine-agnostic; the same gate CI runs.
-#   2. a real `konrad run` through bin/konrad — does the RUNTIME come up the way
+#   2. ./scripts/sandbox-test.sh — do the agent's permission rules hold in a
+#      real run? A scripted model calls the tools; needs no model or key.
+#   3. a real `konrad run` through bin/konrad — does the RUNTIME come up the way
 #      a user's invocation does (uid mapping, workspace mount, config compose),
 #      pass opencode's exit code through, and answer a prompt? This is the part the image smoke test deliberately
 #      doesn't cover. It goes through the real CLI on purpose — that's where
 #      the uid mapping, mounts and firewall assembly live.
 #
-# Layer 2 needs a model + a provider credential. By default the model is
+# Layer 3 needs a model + a provider credential. By default the model is
 # whatever you've configured for NORMAL konrad — the self-test runtime mounts
 # your real ~/.config/konrad layer (see bin/konrad podman_run), so it composes
 # baked<org<user and picks up your `model` like any other run. Override per run:
@@ -36,7 +38,7 @@
 #
 # Not a CI gate: CI has no podman, no model, and no credentials. This is the
 # contributor's / agent's loop. CONTAINER_ENGINE is intentionally NOT honored —
-# Layer 2 is podman-specific because it runs through bin/konrad.
+# layers 2 and 3 are podman-specific because they run through bin/konrad.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -55,8 +57,8 @@ usage() {
   cat <<'USAGE'
 usage: scripts/selftest.sh [--model <slug>] [--variant <effort>] [--image <tag>] [--profile <name>]
 
-Runs the image smoke test, then a real `konrad run` through bin/konrad and
-asserts the agent answers. By default the model comes from your mounted konrad
+Runs the image smoke test, the sandbox test (permission rules, scripted
+model), then a real `konrad run` through bin/konrad and asserts the agent answers. By default the model comes from your mounted konrad
 config (same as a normal run); --model or $KONRAD_SELFTEST_MODEL overrides it.
 --variant or $KONRAD_SELFTEST_VARIANT sets the model's reasoning effort (e.g. low).
 The model stage degrades to SKIP when no model/credential is usable here, so a
@@ -95,7 +97,10 @@ fi
 info "self-testing $IMAGE — layer 1: image smoke test"
 "$ROOT/scripts/smoke-test.sh" "$IMAGE"
 
-info "self-testing $IMAGE — layer 2: end-to-end run (model: ${MODEL:-from konrad config}${VARIANT:+, variant: $VARIANT}, profile: $PROFILE)"
+info "self-testing $IMAGE — layer 2: permission rules with a scripted model"
+"$ROOT/scripts/sandbox-test.sh" "$IMAGE"
+
+info "self-testing $IMAGE — layer 3: end-to-end run (model: ${MODEL:-from konrad config}${VARIANT:+, variant: $VARIANT}, profile: $PROFILE)"
 
 # Throwaway profile volumes (mirror bin/konrad's STATE_VOLUME/CACHE_VOLUME +
 # the --profile suffix); secrets stay shared, so we never touch credentials.
