@@ -15,7 +15,7 @@
 
 konrad is a coworking agent that lives on your computer. Like cloud coworking agents it reads, writes, and acts on real files for you — but it runs **your** models (a trustworthy API, or fully local) against your files inside a sandboxed container, so your most private data never leaves machines you trust. That opens up work the cloud agents can't touch: filling forms with sensitive personal details, processing private notes, handling regulated data.
 
-Under the hood it's a thin wrapper around [opencode](https://github.com/sst/opencode): one container image with the agent and all its tools inside, and a small `konrad` CLI to run it.
+Under the hood it's a thin wrapper around [opencode](https://github.com/anomalyco/opencode): one container image with the agent and all its tools inside, and a small `konrad` CLI to run it.
 
 ## Why konrad
 
@@ -450,7 +450,7 @@ How konrad is built and why — the design and its rationale live in [ARCHITECTU
 
 konrad is released under the [GNU Affero General Public License v3.0 or later](LICENSE). The combined work is AGPL-3.0-or-later; bundled third-party components keep their own (AGPL-compatible) licenses, declared per file following the [REUSE](https://reuse.software) specification — see [`REUSE.toml`](REUSE.toml) and [`LICENSES/`](LICENSES/) (`reuse lint`-verified).
 
-**Acknowledgements.** konrad is built on [opencode](https://github.com/sst/opencode) (MIT) and tuned for [Qwen3.6](https://huggingface.co/Qwen) (used via your provider, not bundled here). The agent prompt adapts patterns from [OpenAgentsControl](https://github.com/darrenhinde/OpenAgentsControl) and [opencode-froggy](https://github.com/smartfrog/opencode-froggy); the `pdf` skill's EXTRACT route builds on [docling](https://github.com/docling-project/docling); the bundled skills adapt work by [Anthropic](https://github.com/anthropics/skills) and [Matt Pocock](https://github.com/mattpocock) (see each skill's header for its license), and `xlsx` is [Nous Research](https://github.com/NousResearch/hermes-agent)'s, unchanged, with its MIT license beside it in the image.
+**Acknowledgements.** konrad is built on [opencode](https://github.com/anomalyco/opencode) (MIT) and tuned for [Qwen3.6](https://huggingface.co/Qwen) (used via your provider, not bundled here). The agent prompt adapts patterns from [OpenAgentsControl](https://github.com/darrenhinde/OpenAgentsControl) and [opencode-froggy](https://github.com/smartfrog/opencode-froggy); the `pdf` skill's EXTRACT route builds on [docling](https://github.com/docling-project/docling); the bundled skills adapt work by [Anthropic](https://github.com/anthropics/skills) and [Matt Pocock](https://github.com/mattpocock) (see each skill's header for its license), and `xlsx` is [Nous Research](https://github.com/NousResearch/hermes-agent)'s, unchanged, with its MIT license beside it in the image.
 
 ---
 

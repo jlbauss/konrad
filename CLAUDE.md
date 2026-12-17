@@ -21,7 +21,7 @@ Very important: ALWAYS read the README, ROADMAP, CONTRIBUTING and ARCHITECTURE d
 
 ## What this repo is
 
-`bin/konrad` is a host CLI that runs [opencode](https://github.com/sst/opencode) in a sandboxed Podman container. The image is the canonical artifact; the CLI is the primary consumer. Full design: [ARCHITECTURE.md](ARCHITECTURE.md).
+`bin/konrad` is a host CLI that runs [opencode](https://github.com/anomalyco/opencode) in a sandboxed Podman container. The image is the canonical artifact; the CLI is the primary consumer. Full design: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Validating a change
 

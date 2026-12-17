@@ -27,7 +27,7 @@ Code layout (`bin/`, `image/`, `scripts/`) is mapped in [CONTRIBUTING.md](CONTRI
 
 ## The big picture
 
-konrad runs [opencode](https://github.com/sst/opencode) inside a sandboxed, rootless Podman container.
+konrad runs [opencode](https://github.com/anomalyco/opencode) inside a sandboxed, rootless Podman container.
 
 - **The image is the canonical artifact.** `image/Dockerfile` builds it; `bin/konrad` — a thin host-side bash CLI — is the primary consumer.
 - **No IDE attaches to the sandbox — deliberately.** VS Code Dev Containers bridges every attached container to the host through sockets in `/tmp`: the host's `git credential` helper, the SSH agent, askpass, and the IPC channel, over which code in the container can install an extension that types commands into a *host* terminal. Microsoft treats this as by design, and no setting closes all of it, so attaching would carry a host channel *inside* the firewall boundary and void "can't touch anything outside the workspace."
