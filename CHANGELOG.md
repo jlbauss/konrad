@@ -9,6 +9,12 @@ All notable, user-facing changes to konrad. The format follows [Keep a Changelog
 
 Each section after 0.40.0 is written by CI from the commits it releases: every `feat`, `fix` and `perf` commit, as its subject and the first paragraph of its body (see [Commit style](CONTRIBUTING.md#commit-style)). The *why* lives in those commits and in [ARCHITECTURE.md](ARCHITECTURE.md). Each image build publishes as `:0.X` (minor line), `:latest`, and an immutable `:<short-sha>` (see the [image tags](CONTRIBUTING.md#image-tags)).
 
+## [0.44.1] - 2026-12-17
+
+### Fixed
+
+- **Keep konrad code's push token when another repository refuses it.** In a konrad code session, one git command against another repository on the same forge (one the token can't read) deleted the stored token, so the session could no longer push or open merge requests until you made a new token. The token now stays.
+
 ## [0.44.0] - 2026-11-21
 
 ### Added
