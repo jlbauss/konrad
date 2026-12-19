@@ -19,7 +19,7 @@ docling-parse==7.29.1
 docling-slim==2.159.1
 et-xmlfile==2.0.0
 faker==40.83.0
-filelock==4.6.2
+filelock==4.7.0
 filetype==1.2.0
 flatbuffers==26.12.11
 fsspec==2026.9.0
@@ -63,7 +63,7 @@ pillow==13.0.0
 pillow-heif==1.9.0
 pluggy==1.7.0
 polyfactory==3.5.0
-protobuf==7.37.0
+protobuf==7.37.1
 psutil==7.2.2
 pyclipper==1.4.0
 pycparser==3.12
@@ -116,4 +116,4 @@ typing-inspection==0.4.5
 tzdata==2026.6
 urllib3==2.8.1
 websockets==17.4
-xlsxwriter==3.3.6
+xlsxwriter==3.3.7
