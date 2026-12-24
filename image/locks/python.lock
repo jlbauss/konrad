@@ -16,7 +16,7 @@ doclang==0.11.0
 docling-core==2.110.0
 docling-ibm-models==4.0.6
 docling-parse==7.29.1
-docling-slim==2.159.1
+docling-slim==2.159.2
 et-xmlfile==2.0.0
 faker==40.83.0
 filelock==4.7.0
@@ -26,9 +26,9 @@ fsspec==2026.9.0
 h11==0.16.0
 hf-xet==1.8.2
 httpcore==1.0.9
-httpcore2==2.18.1
+httpcore2==2.18.2
 httpx==0.29.0
-httpx2==2.18.1
+httpx2==2.18.2
 huggingface-hub==2.8.0
 idna==3.22
 jinja2==3.1.6
@@ -39,7 +39,7 @@ kernels==0.19.3
 langcodes==3.5.2
 latex2mathml==3.81.1
 lxml==6.2.1
-mail-parser==4.15.0
+mail-parser==4.17.0
 markdown-it-py==4.4.0
 marko==2.2.6
 markupsafe==3.0.4
@@ -82,7 +82,7 @@ python-pptx==1.0.2
 pyyaml==6.0.5
 rapidocr==3.10.1
 referencing==0.37.0
-regex==2026.12.19
+regex==2026.12.23
 reportlab==5.2.0
 requests==2.34.2
 rich==15.0.0
